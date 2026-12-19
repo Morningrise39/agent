@@ -17,3 +17,20 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     except Exception as e:
         print(f"Error: {e}")
 
+schema_get_file_content = {
+    "type": "function",
+    "function": {
+        "name": "get_file_content",
+        "description": "Extracts content (text) from a file. Truncates if too long",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "file path to the file that's text is being extracted",
+                },
+            },
+            "required": ["file_path"],
+        },
+    },
+}
